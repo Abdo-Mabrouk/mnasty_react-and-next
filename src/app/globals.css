@@ -1,26 +1,116 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:is(.dark *));
+
+@utility container {
+    margin-inline: auto;
+    width: 90%;
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-brand: #CAA82C;
+  --color-brand-green: #0D543C;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-cairo), sans-serif;
+  overflow-x: hidden;
 }
+body::selection {
+  background-color: #0D543C ;
+  color: white ;
+}
+.footer{
+  background-image: linear-gradient(to bottom, #564622e1 0%, #7d6c3c63 100.81%),url(../img/bgFooter.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.Signin2{
+  @apply bg-repeat object-cover ;
+  background-image: url(../img/Group.png);
+}
+.HeroSection{
+  @apply bg-no-repeat object-contain ;
+  background-image: url(../img/battrn.png);
+  background-position: center;
+}
+.conHeroSection{
+  @apply bg-repeat object-cover ;
+  background-image: url(../img/Group.png);
+}
+.HomePart2{
+  @apply bg-no-repeat object-contain ;
+  background-image: url(../img/battrn.png);
+  background-position: center;
+}
+.Course{
+  background-image: linear-gradient(274deg, #564622cb 0%, #564622cb 100.81%), url(../img/battrn2.png);
+}
+.Course2{
+  background-image:  url(../img/Group\ 4.png);
+  background-size: contain;
+}
+.UserHome1 {
+  position: relative;
+  overflow: hidden;
+}
+
+/* الخلفية المطموسة */
+.UserHome1::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../img/HomeCourses1.png");
+  background-size: cover;
+  filter: blur(12px);
+  z-index: 0; /* يخليها ورا المحتوى */
+}
+
+/* المحتوى فوق الخلفية */
+.UserHome1 > * {
+  position: relative;
+  z-index: 1;
+}
+
+
+
+/* المحتوى فوق الخلفية */
+.UserHome1 > * {
+  position: relative;
+  z-index: 1;
+}
+
+
+
+@layer components {
+    .btn {
+        @apply px-[16px] py-[8px] font-bold bg-brand hover:bg-[#a18725] hover:border-[#a18725] border-2 border-brand transition-colors duration-500 text-white  text-[16px] rounded-[8px] cursor-pointer;
+    }
+
+    .form-control {
+        @apply pe-[12px] ps-10 py-[16px] cursor-pointer placeholder:text-[16px] placeholder:text-[#979998] focus:border-brand hover:border-brand border-2 border-transparent  rounded-[12px] bg-[#F5F9FC] focus:outline-none w-full;
+    }
+    .py-64{
+      @apply py-[64px]
+    }
+}
+
+
+.swiper-wrapper {
+   @apply pb-[50px];
+}
+.swiper-pagination-bullet-active.swiper-pagination-bullet {
+   @apply  bg-brand! ;
+}
+.swiper-pagination-bullet {
+   @apply size-[16px]! rounded-[2px]! bg-[#d1cfcf]! ;
+}
+.data-\[state\=active\]\:shadow-sm[data-state="active"] {
+   @apply shadow-none! text-brand-green! text-xl! font-bold ;
+}
+
+
+
+
+
+
